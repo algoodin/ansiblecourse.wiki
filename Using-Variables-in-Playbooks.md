@@ -2,7 +2,7 @@
 
 The first way that Ansible provides us variables is through the metadata that we retrieved through the gathering facts step. During this step, Ansible creates a variable for us called ansible_facts. This variable holds all kinds of information and metadata about the host we're interacting with.
 
-Use the setup module to see all the facts gathered during this step.
+Use the setup module to see all the facts gathered during this step. Scroll up to "ansible_facts" section. 
 
 `ansible -m setup app1`
 
