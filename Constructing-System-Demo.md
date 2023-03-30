@@ -106,13 +106,21 @@ You can either configure a static or dynamic file. Static would be that you manu
 
     VS
     
-    ...
-    <Proxy>
-      {% loop through inventory %}
-         BalancerMember http://{{ ip_address }}
+    ProxyRequests off
+    <Proxy balancer://webcluster >
+      {% for hosts in groups['webservers'] %}
+        BalancerMember http://{{hostvars[hosts]['ansible_host']}}
       {% endfor %}
-    <Proxy>
-    ...
+        ProxySet lbmethod=byrequests
+    </Proxy>
+    
+    # Optional
+    <Location /balancer-manager>
+      SetHandler balancer-manager
+    </Location>
+    
+    ProxyPass /balancer-manager !
+    ProxyPass / balancer://webcluster/
 
 
 ### Documentation
