@@ -13,7 +13,7 @@ To inject variables throughout our playbooks, we use Jinja2 templating to evalua
 
 ## Local variables
 
-Another way that we can create variables is to create local variables within our playbooks. We can do this by using the vars keyword and creating key value pairs that evaluate to a dictionary or a map of variables. This is nice to have when we just want to create variables at a playbook level.
+Another way that we can create variables is to create local variables at the top of our our playbooks like in traditional programming languages. We can do this by using the vars keyword and creating key value pairs that evaluate to a dictionary or a map of variables. This is nice to have when we just want to create variables at a playbook level.
 
 
 So not only are we able to create variables at a playbook level, but we can also create variables in a completely separate file and then import that file into our playbook. This allows you to create files that only hold variables and then import those into your playbook. That way it's not cluttering up your playbook.
