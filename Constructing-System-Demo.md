@@ -91,6 +91,28 @@ Because we like DevOps, We use this playbook to keep us from manually copying in
           - name: restart apache
             service: name=httpd state=restarted
 
+# Configure Load Balancer
+
+You can either configure a static or dynamic file. Static would be that you manually add load balancer members to the load balancer config file each time a new node is added to the inventory file. Dynamic would have the load balancer config file loop through the inventory file and have new nodes automatically added as members. 
+
+    ...
+    <Proxy>
+        BalancerMember http://<IP_ADDRESS>
+        BalancerMember http://<IP_ADDRESS>
+        ...
+        BalancerMember http://<IP_ADDRESS>
+    <Proxy>
+    ...
+
+    VS
+    
+    ...
+    <Proxy>
+      {% loop through inventory %}
+         BalancerMember http://{{ ip_address }}
+      {% endfor %}
+    <Proxy>
+    ...
 
 
 ### Documentation
@@ -98,3 +120,5 @@ Because we like DevOps, We use this playbook to keep us from manually copying in
 https://github.com/ACloudGuru-Resources/Course_Introduction_to_Ansible/tree/master/04_03_Introduction_To_Ansible
 
 https://www.php.net/manual/en/language.basic-syntax.phptags.php
+
+https://jinja.palletsprojects.com/en/3.1.x/
