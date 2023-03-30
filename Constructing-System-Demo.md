@@ -34,8 +34,8 @@ Run the playbook `ansible-playbook playbooks/yum-update.yml`
 
 # Create Playbook to Install Services
 
-# install-services.yml
-
+    # install-services.yml
+    
     ---
       - hosts: loadbalancers
         become: true
@@ -67,8 +67,9 @@ For the configuration portion, we can upload a simple index.php file and apache 
 
 
 # Create a Playbook to Set Up Our App
-# setup-app.yml
-
+    
+    # setup-app.yml
+    
     ---
       - hosts: webservers
         become: true
