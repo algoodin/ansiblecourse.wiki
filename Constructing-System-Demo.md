@@ -158,6 +158,8 @@ If you only want services started ONLY if changes were made to the config, then 
 
 # Congregate Playbooks
 
+Create a playbook to run all playbooks. That way, we can just run one thing on a new system. 
+
     # all-playbooks.yml
     ---
       - import_playbook: yum-update.yml
