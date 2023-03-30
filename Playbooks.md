@@ -26,3 +26,52 @@ The second thing it does is what's called 'gathering facts' which is just it log
 The third thing it does is run the ping task on the nodes specified. 
 
 When running playbooks, we do not care as much about the full output, but instead whether is was successful or not in a simple recap. 
+
+
+# Constructing a System Using Playbooks
+
+1. Package Management
+2. Configure Infrastructure
+3. Service Handlers
+
+## Package Management
+
+What packages will our system need? For example, we may want to install apache onto our load balancers and webservers and then PHP onto our webservers. Ansible has a built in module for yum that we can use to install these packages. You can set state to different variables besides latest, like present, install, absent, or removed. Refer to Ansible documentation on modules for more info on this. Yum is not the only package manager we can use in Ansible. For example, we can use apt if our servers are Ubuntu. 
+
+    ---
+      - hosts: loadbalancers
+        tasks:
+        - name: Install apache
+          yum: name=httpd state=latest
+
+## Configure Infrastructure
+
+After packages are installed, now we determine how we want our system configured. Like, which configuration files need to be changed or uploaded. Do we need to download anything from source control or set environment properties? 
+
+    ---
+      - hosts: loadbalancers
+        tasks:
+        - name: Copy config file
+          copy: src=./config.cfg dest=/etc/config.cfg
+      - hosts: webservers
+        tasks:
+        - name: Synchronize folders
+          synchronize: src=./app dest=/var/www/html/app
+
+## Service Handlers
+
+After configs are made, you may need to start, stop, or restart the system. 
+
+    ---
+      - hosts: loadbalancers
+        tasks:
+        - name: Configure port number
+          lineinfile: path=/etc/config.cfg regexp='^port' line='port=80'
+          notify: Restart apache
+
+        handlers:
+        - name: Restart apache
+          service: name=httpd status=restarted
+
+
+        
