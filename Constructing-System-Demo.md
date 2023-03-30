@@ -144,6 +144,18 @@ Create a playbook to setup the load balancer
 Open a browser and input the load balancer IP address. It should redirect to one of the webservers and display the hello world page. To see more info on how the lb is configured, tack on /balancer-manager to the end of the url
 
 
+# Configure Service Handlers
+
+If you only want services started ONLY if changes were made to the config, then handlers need to be configured. Handlers are defined at the same level as tasks. You need a notify tag and then a matching name for the handler. Handlers are an important part of Ansible and should be used throughout playbooks. 
+
+    ...
+        notify: restart apache
+
+    handlers:
+      - name: restart apache
+        service: name=httpd state=restarted
+
+
 ### Documentation
 
 https://github.com/ACloudGuru-Resources/Course_Introduction_to_Ansible/tree/master/04_03_Introduction_To_Ansible
@@ -151,3 +163,7 @@ https://github.com/ACloudGuru-Resources/Course_Introduction_to_Ansible/tree/mast
 https://www.php.net/manual/en/language.basic-syntax.phptags.php
 
 https://jinja.palletsprojects.com/en/3.1.x/
+
+https://docs.ansible.com/ansible/latest/user_guide/playbooks_handlers.html
+
+https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html
