@@ -156,9 +156,33 @@ If you only want services started ONLY if changes were made to the config, then 
         service: name=httpd state=restarted
 
 
+# Create check-status.yml Playbook
+
+These types of playbooks are helpful if you want to check if the services you think should be running are actually running. 
+
+    # check-status.yml
+    ---
+      - hosts: webservers:loadbalancers
+        become: true
+        tasks: 
+          - name: Check status of apache
+            command: service httpd status
+
+To test this playbook, you can run the following command to take down apache:
+
+`ansible -m service -a "name=httpd state=stopped" --become loadbalancers`
+
+`ansible-playbook playbooks/check-status.yml`
+
+`ansible -m service -a "name=httpd state=started" --become loadbalancers`
+
+`ansible-playbook playbooks/check-status.yml`
+
+
+
 # Congregate Playbooks
 
-Create a playbook to run all playbooks. That way, we can just run one thing on a new system. 
+Create a playbook to run all playbooks in sequential order. That way, we can just run one thing on a new system. 
 
     # all-playbooks.yml
     ---
@@ -167,6 +191,8 @@ Create a playbook to run all playbooks. That way, we can just run one thing on a
       - import_playbook: setup-app.yml
       - import_playbook: setup-lb.yml
       - import_playbook: check-status.yml
+
+`ansible-playbook playbooks/all-playbooks.yml`
 
 
 ### Documentation
