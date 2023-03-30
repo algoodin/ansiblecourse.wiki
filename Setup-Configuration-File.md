@@ -6,5 +6,7 @@ https://docs.ansible.com/ansible/latest/inventory_guide/intro_patterns.html
     
     [defaults]
     inventory = ./hosts-dev
-
+    remote_user = ec2-user
+    private_key_file = ~/.ssh/ansible-course-kp.pem
+    host_key_checking = false
 
