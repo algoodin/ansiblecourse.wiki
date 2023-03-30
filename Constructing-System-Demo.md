@@ -67,7 +67,9 @@ For the configuration portion, we can upload a simple index.php file and apache 
 
 
 # Create a Playbook to Set Up Our App
-    
+
+Because we like DevOps, We use this playbook to keep us from manually copying index.php using ftp from our local system onto our webservers. If it works, then we should be able to navigate to any of our webservers and see hello world displayed. 
+
     # setup-app.yml
     
     ---
