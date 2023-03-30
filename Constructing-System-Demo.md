@@ -1,0 +1,66 @@
+# Overview
+
+1. Package Management
+- Install apache onto load balancer
+- Install php on webservers and load balancer
+
+2. Configure Infrastructure
+- upload index.php app file
+- configure php.ini on webserver
+- configure Load Balancer to point to each webserver
+
+3. Service Handlers
+- restart services when changes are detected in configs
+
+
+# Create Playbook to Update All Inventory Items
+
+Create new file: yum-update.yml
+
+    # yum-update.yml
+    
+    ---
+      - hosts: webservers:loadbalancers
+        become: true
+        tasks:
+          - name: Updating yum packages
+            yum: name=* state=latest
+
+
+_If you don't specify `become: true`, it will not run as root and fail. When a playbook fails, a retry file is created. You can figure your ansible.cfg file to not save retry files by adding `retry_files_enabled = False`_
+
+Run the playbook `ansible-playbook playbooks/yum-update.yml`
+
+
+# Create Playbook to Install Services
+
+# install-services.yml
+
+    ---
+      - hosts: loadbalancers
+        become: true
+        tasks:
+          - name: Installing apache
+            yum: name=httpd state=present
+          - name: Ensure apache starts
+            service: name=httpd state=started enabled=yes
+    
+      - hosts: webservers
+        become: true
+        tasks:
+          - name: Installing services
+            yum:
+              name: 
+                - httpd
+                - php
+              state: present
+          - name: Ensure apache starts
+            service: name=httpd state=started enabled=yes
+
+
+
+### Documentation
+
+https://github.com/ACloudGuru-Resources/Course_Introduction_to_Ansible/tree/master/04_03_Introduction_To_Ansible
+
+https://www.php.net/manual/en/language.basic-syntax.phptags.php
