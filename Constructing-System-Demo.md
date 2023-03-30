@@ -93,7 +93,7 @@ Because we like DevOps, We use this playbook to keep us from manually copying in
 
 # Configure Load Balancer
 
-You can either configure a static or dynamic file. Static would be that you manually add load balancer members to the load balancer config file each time a new node is added to the inventory file. Dynamic would have the load balancer config file loop through the inventory file and have new nodes automatically added as members. 
+You can either configure a static or dynamic file. Static would be that you manually add load balancer members to the load balancer config file each time a new node is added to the inventory file. Dynamic would have the load balancer config file loop through the inventory file and have new nodes automatically added as members. We will do this with the `lb-config.j2` file. 
 
     ...
     <Proxy>
@@ -121,6 +121,25 @@ You can either configure a static or dynamic file. Static would be that you manu
     
     ProxyPass /balancer-manager !
     ProxyPass / balancer://webcluster/
+
+Create a playbook to setup the load balancer
+
+    # setup-lb.yml
+    
+    --- 
+      - hosts: loadbalancers
+        become: true 
+        tasks:
+          - name: Creating template
+            template:
+              src: ../config/lb-config.j2
+              dest: /etc/httpd/conf.d/lb.conf
+              owner: bin
+              group: wheel
+              mode: 064
+    
+          - name: restart apache
+            service: name=httpd state=restarted 
 
 
 ### Documentation
