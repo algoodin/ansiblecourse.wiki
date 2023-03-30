@@ -141,6 +141,8 @@ Create a playbook to setup the load balancer
           - name: restart apache
             service: name=httpd state=restarted 
 
+Open a browser and input the load balancer IP address. It should redirect to one of the webservers and display the hello world page. To see more info on how the lb is configured, tack on /balancer-manager to the end of the url
+
 
 ### Documentation
 
