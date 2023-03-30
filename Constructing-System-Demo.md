@@ -59,7 +59,7 @@ Run the playbook `ansible-playbook playbooks/yum-update.yml`
 
 # Create index.php file
 
-For the configuration portion, we can upload a simple index.php file and apache will serve it up because of how apache and php work together. 
+For the configuration portion, we can upload a simple index.php file and apache will serve it up because of how apache and php work together. It is possible to use `<?` instead of `<?php` but PHP documentation does not encourage this. If you really want to allow PHP compiler to recognize short opening tags, then set the /etc/php.ini file to reflect short_open_tag=On.  
 
     <?php
      echo "<h1>Hello, World! This is my Ansible page.</h1>";
@@ -68,7 +68,7 @@ For the configuration portion, we can upload a simple index.php file and apache 
 
 # Create a Playbook to Set Up Our App
 
-Because we like DevOps, We use this playbook to keep us from manually copying index.php using ftp from our local system onto our webservers. If it works, then we should be able to navigate to any of our webservers and see hello world displayed. 
+Because we like DevOps, We use this playbook to keep us from manually copying index.php using ftp from our local system onto our webservers. Without `become: true` we will not have sufficient permissions to access html directories on the webservers. If it works, then we should be able to navigate to any of our webservers and see hello world displayed. Open a browser and paste in the IP of our webservers. 
 
     # setup-app.yml
     
