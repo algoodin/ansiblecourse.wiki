@@ -156,6 +156,17 @@ If you only want services started ONLY if changes were made to the config, then 
         service: name=httpd state=restarted
 
 
+# Congregate Playbooks
+
+    # all-playbooks.yml
+    ---
+      - import_playbook: yum-update.yml
+      - import_playbook: install-services.yml
+      - import_playbook: setup-app.yml
+      - import_playbook: setup-lb.yml
+      - import_playbook: check-status.yml
+
+
 ### Documentation
 
 https://github.com/ACloudGuru-Resources/Course_Introduction_to_Ansible/tree/master/04_03_Introduction_To_Ansible
@@ -167,3 +178,5 @@ https://jinja.palletsprojects.com/en/3.1.x/
 https://docs.ansible.com/ansible/latest/user_guide/playbooks_handlers.html
 
 https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html
+
+https://docs.ansible.com/ansible/latest/collections/ansible/builtin/import_playbook_module.html
