@@ -57,6 +57,37 @@ Run the playbook `ansible-playbook playbooks/yum-update.yml`
           - name: Ensure apache starts
             service: name=httpd state=started enabled=yes
 
+# Create index.php file
+
+For the configuration portion, we can upload a simple index.php file and apache will serve it up because of how apache and php work together. 
+
+    <?php
+     echo "<h1>Hello, World! This is my Ansible page.</h1>";
+    ?>
+
+
+# Create a Playbook to Set Up Our App
+# setup-app.yml
+
+    ---
+      - hosts: webservers
+        become: true
+        tasks:
+          - name: Upload application file
+            copy:
+              src: ../index.php
+              dest: /var/www/html
+              mode: 0755
+          
+          - name: Configure php.ini file
+            lineinfile:
+              path: /etc/php.ini
+              regexp: ^short_open_tag
+              line: 'short_open_tag=On'
+    
+          - name: restart apache
+            service: name=httpd state=restarted
+
 
 
 ### Documentation
