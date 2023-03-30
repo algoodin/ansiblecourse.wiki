@@ -57,6 +57,9 @@ and a few other ways to include variables in your playbooks.
 
 [Using Variables](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html)
 
+[Registering Variables](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#registering-variables)
+
+[Debug Module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/debug_module.html)
 
 
 
