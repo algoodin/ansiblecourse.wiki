@@ -52,6 +52,12 @@ including values passed in through the command line,
 you can include variables in your inventory file, you can set up external files,
 and a few other ways to include variables in your playbooks.
 
+
+## Debug Module
+
+It allows us to print out values when running our playbooks, so we're able to see additional information about our playbooks running, and also for general debugging purposes.
+
+
 ### Documentation
 
 [Using Variables](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html)
