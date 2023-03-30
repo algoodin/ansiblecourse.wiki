@@ -8,7 +8,7 @@ Create keypair that we'll use to SSH into our servers. Name it ansible-course-kp
 
 `chmod 400 ~/.ssh/ansible-course-kp.pem`
 
-In CloudFormation, create new stack with template. 
+In CloudFormation, create new stack with template 'ansible-cf-template.yaml'
 
 Name it 'AnsibleCourseStack'
 Give it keypair created earlier
