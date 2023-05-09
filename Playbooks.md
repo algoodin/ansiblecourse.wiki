@@ -113,13 +113,58 @@ Assigning tags to specific tasks in playbooks allows you to only call certain ta
 
 
 
+# Ansible Vault
+
+It's a way to keep sensitive information in encrypted files, rather than plain text, in your playbooks.
+
+`ansible-vault` commands encrypts just about any file. But most of the time, it will be a variable file. They can be shared through source control.
+
+
+Create encrypted data file
+
+`ansible-vault create secret-variables.yml`
+
+
+It's going to ask to input password by opening vim
+
+type `secret_password: "supersecretpassword123"`
+
+To change the password, use `ansible-vault edit /vars/secret-variables.yml`
+
+
+Prompt for password
+
+`ansible-playbook setup-app.yml --ask-vault-pass`
 
 
 
+# vars_prompt
 
+Prompt user for certain input
 
+Run certain tasks with conditional logic or to ask for sensitive data
 
-
+    vars_prompt:
+      - name: "upload_var"
+        prompt: "Upload index.php file?"
+      - name: "create_var"
+        prompt: "Create info.php page?"
+    
+    tasks:
+      - name: Upload application file
+        copy:
+          src: ../index.php
+          dest: "{{ path_to_app }}"
+          mode: 0755
+        when: upload_var == 'yes'
+        tags: upload
+    
+      - name: Create simple info page
+        copy:
+          dest: "{{ path_to_app }}/info.php"
+          content: "<h1> Info about our webserver {{ ansible_hostname }}.
+        when: create_var == 'yes'
+        tags: create
 
 
 
