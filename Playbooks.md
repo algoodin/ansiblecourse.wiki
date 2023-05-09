@@ -74,4 +74,8 @@ After configs are made, you may need to start, stop, or restart the system.
           service: name=httpd status=restarted
 
 
+# --check
+
+Use check mode to detect changes that will happen when you run a playbook without actually making any changes to your system
+
         
