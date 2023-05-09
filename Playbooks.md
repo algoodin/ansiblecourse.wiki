@@ -98,7 +98,7 @@ Change default behavior of Ansible when certain events happen that may or may no
           command: /bin/false
           ignore_errors: yes
 
-# --tags and --skip
+# --tags and --skip-tags
 
 Assigning tags to specific tasks in playbooks allows you to only call certain tasks in a very long playbook instead of all the tasks. Add tags to any tasks and reuse if needed.
 
