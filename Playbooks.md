@@ -78,4 +78,28 @@ After configs are made, you may need to start, stop, or restart the system.
 
 Use check mode to detect changes that will happen when you run a playbook without actually making any changes to your system
 
+
+# Error Handling
+
+Change default behavior of Ansible when certain events happen that may or may not need to report as a failure or changed status. Like, if I know that a non-zero exit code or a change status will be returned but is okay, we can tell Ansible not to report it as a failure. 
+
+    # check-status.yml
+    ---
+      - hosts: webservers:loadbalancers
+        become: true
+        tasks:
+        - name: Check status of apache
+          command: service httpd status
+          args:
+            warn: no
+          changed_when: false
+    
+        - name: This will not fail
+          command: /bin/false
+          ignore_errors: yes
+
+
+
+
+
         
