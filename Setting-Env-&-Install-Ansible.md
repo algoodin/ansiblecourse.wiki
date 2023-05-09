@@ -34,7 +34,7 @@ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html
 `ssh -i ~/.ssh/ansible-course-kp.pem ec2-user@<EC2_ip-addr>`
 
 
-# Alternate instructions
+# Alternate instructions for Debian
 
 Setup SSH
 
