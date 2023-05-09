@@ -35,13 +35,16 @@ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html
 
 
 # Alternate instructions
+
 Setup SSH
+
     sudo apt-get install openssh-server
     ssh-keygen
     ssh-copy-id <hostname>
     ssh <nodeName>
 
 Install Ansible
+
     sudo apt-add-repository ppa:ansible/ansible
     sudo apt-get update
     sudo apt-get install ansible
