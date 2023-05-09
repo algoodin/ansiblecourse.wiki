@@ -78,6 +78,8 @@ After configs are made, you may need to start, stop, or restart the system.
 
 Use check mode to detect changes that will happen when you run a playbook without actually making any changes to your system
 
+AKA 'dry run'
+
 
 # Error Handling
 
